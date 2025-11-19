@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BLAZEBYTE STUDIO</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Binary Animation Left Side -->
+<div class="binary-left" id="binary-left"></div>
+<!-- Binary Animation Right Side -->
+<div class="binary-right" id="binary-right"></div>
+
+<!-- Banner Space -->
+<div class="banner-space">
+  <img src="Images/banner.png" alt="Banner" class="banner-image">
+</div>
+
+<header>
+  <div class="profile">
+    <h1 id="scramble">My Portfolio</h1>
+    <div class="intro">
+      <img src="Images/CV PIC.jpg" alt="Profile Picture" class="profile-pic">
+      <h2>HI! My name is Caitlin Jacobs and welcome to my Portfolio :D</h2>
+    </div>
+  </div>
+</header>
+
+<div class="about-dropdown">
+  <button class="dropdown-btn">About Me ⬇</button>
+  <div class="dropdown-content">
+    <p id="about-text">
+      Fiercely passionate about game development and design, I'm always exploring new ways to improve my craft. I've got a soft spot for music and animation too! Here are the tools I use most:
+    </p>
+    <div class="skills-icons">
+      <div class="skill" data-name="Unity"><img src="Images/Unity.png" alt="Unity"></div>
+      <div class="skill" data-name="GitHub"><img src="Images/Github.png" alt="GitHub"></div>
+      <div class="skill" data-name="Blender"><img src="Images/Blender.png" alt="Blender"></div>
+      <div class="skill" data-name="Photoshop"><img src="Images/PhotoShop.png" alt="Photoshop"></div>
+      <div class="skill" data-name="Illustrator"><img src="Images/Illustrator icon.png" alt="Illustrator"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Contact Me Section -->
+<section class="contact-me">
+  <h2>Contact Me</h2>
+  <div class="contact-links">
+    <a href="https://www.linkedin.com/in/caitlin-andrea-jacobs-39bb122b1/" target="_blank">LinkedIn</a>
+    <a href="https://github.com/cait15" target="_blank">GitHub</a>
+    <a href="https://cait-15.itch.io/" target="_blank">Itch.Io</a>
+    <a href="Images/Caits resume.pdf" download>Download My CV</a>
+  </div>
+</section>
+
+<!-- View Art Button -->
+<div class="view-art-container">
+  <button id="view-art-btn">▼ View My Art ▼</button>
+</div>
+
+<!-- Flip container (holds front/back stacked) -->
+<div class="flip-container" id="flip-container">
+  <div class="flip-inner">
+
+    <!-- FRONT PANEL: Projects -->
+    <main class="grid front-panel">
+
+      <!-- PROJECT CARDS -->
+      <div class="card" 
+           data-title="FINAL VERDICT" 
+           data-description='This is a prototype of a concept idea my team mate and I had.<br> 
+           Play as a young lawyer trying to climb up the ranks in a prestigious law firm, but at what cost? <br>
+           We wanted to spread awareness on the npo Lawyers for human rights but we wanted to do a little twist as we wanted our players to feel morally conflicted when playing this game. For this project we had to promote an npo and link it with an SDJ. <br>
+
+           <h2>Roles I did:</h2><br>
+            Lead Programmer, Narrative Designer, Co-Lead Artist, Sound.<br>
+            <h2>Software Used:</h2><br>
+
+            Unity, C#, Photoshop, Audacity. <br>
+           <a href="https://cait-15.itch.io/final-verdict">PLAY HERE</a>' 
+           data-images="Images/final verdict con poster.png, Images/f1.png, Images/f2.png, Images/f3.png, Images/f4.png"
+           data-video="Images/Final Verdict demo.mp4">
+        <img src="Images/Final Verdict.png" alt="FINAL VERDICT">
+        <h2>FINAL VERDICT</h2>
+      </div>
+
+      <div class="card" 
+           data-title="MZANSI TAXI RACER" 
+           data-description='This is a little fun taxi racing game. I really wanted to make a racing game that has some good ol South African humor.
+             You play as a taxi driver who is learning the ropes on how to be a good racer as thats needed for taxi driving. <br>
+           In this project, we were introduced to AI systems and data structures such as stacks and queues.<br>
+           This game is getting an update soon to include a manual gear system for the taxi. After that, maybe more levels to come! <br>
+
+           <h2>Roles I did:</h2><br>
+
+            Lead Programmer, Narrative Designer,  Artist, Sound. <br>
+
+            <h2>Software Used:</h2><br>
+
+            Unity, C#, Photoshop, Audacity. <br>
+              <a href="https://cait-15.itch.io/mzansi-taxi-racer">PLAY HERE</a>'
+           data-images="Images/Taxi racer game poster.png, Images/t1.png, Images/t2.png, Images/t3.png, Images/t4.png"
+             data-video="Images/Taxi demo.mp4">
+        <img src="Images/mzanzi taxi racing.gif" alt="Project 2">
+        <h2>MZANSI TAXI RACER</h2>
+      </div>
+
+      <div class="card" 
+           data-title="SPECTRUM RUNES" 
+           data-description='Spectrum Runes was my first time tackling A* path finding and handling a turnbased tactics game. It really challenged me but I learnt a lot coding this up.<br>
+           You play as a bunch of heros slaying a bunch of bandits/enemies by matching shapes, colors or both. <br>
+           This was a project where we had to create a game for 3 different personas, trying to appeal to all 3 at once.<br>
+            <h2>Roles I did:</h2><br>
+            Lead Programmer,  Ui Artist, Sound. <br>
+            <h2>Software Used:</h2><br>
+            Unity, C#, Photoshop, Audacity <br>  
+            <a href="https://cait-15.itch.io/spectrum-runes">PLAY HERE</a>'
+           data-images="Images/SpecPoster.png, Images/sPEC 1.png, Images/SPEC 2.png, Images/SPEC3.png, Images/SPEC4.png"
+            data-video="Images\specVideo.mp4">
+        <img src="Images/Spectrum runes.png" alt="Project 3">
+        <h2>SPECTRUM RUNES</h2>
+      </div>
+
+      <div class="card" 
+           data-title="NINJA RUNNER" 
+           data-description='First time using unity, was tasked to do an endless runner. I wanted to have a rail system like Ratchet and Clank but it was a bit too complex at the time, so I decided to do something simple., <br>
+           You play as a ninja running through a different landscapes avoiding obstacles and defeating bosses. <br>
+           This project here was our introduction to Unity and Firebase. <br>
+
+            <h2>Roles I did:</h2><br>
+            Lead Programmer,  Ui Artist, Sound. <br>
+            <h2>Software Used:</h2><br>
+            Unity, C#, Photoshop, Audacity, Blender. <br>  
+            <a href="https://cait-15.itch.io/untitled-ninja-runner" target="_blank">PLAY HERE</a>'
+           data-images="Images/NrPoster.png, Images/Nr1.png, Images/nr2.png, Images/nr3.png"
+            data-video="Images/Endlessrunner_CaitNj.mp4">
+        <img src="Images/Ninja runner.png" alt="Project 4">
+        <h2>NINJA RUNNER</h2>
+      </div>
+
+      <div class="card" 
+           data-title="CREEDS LEEP" 
+           data-description='Our first game jam game with Ludum Dare. This is a little platformer game where you summon your platforms in front of you as a little moth guy. <br>  
+            <h2>Roles I did:</h2><br>
+            Programmer,  Sound. <br>
+            <h2>Software Used:</h2><br>
+            Unity, C#, Audition, Audacity. <br>  
+             <a href="https://cait-15.itch.io/creeds-leap" target="_blank">PLAY HERE</a>'
+           data-images="Images/cl1.png, Images/cl2.png, Images/cl3.png, Images/cl4.png"
+            data-video="Images\CreedsLeepCait_Jacob_ErinMaddy_Simon.mp4">
+        <img src="Images/Creeds Leep.png" alt="Project 5">
+        <h2>CREEDS LEEP</h2>
+      </div>
+
+      <div class="card" 
+           data-title="CROSSING IN 6060" 
+           data-description='An arcade hopper for a concept advertgame for Checkers.<br>
+            My teammate and I really wanted to capitalize on the popular Checkers 6060 riders, as our project was to make an advertgame. <br>
+              <h2>Roles I did:</h2><br>
+            Lead Programmer, Artist, Sound. <br>
+            <h2>Software Used:</h2><br>
+            Unity, C#, Audacity, Blender <br>   <a href="https://cait-15.itch.io/crossing-in-6060" target="_blank">PLAY HERE</a>'
+           data-images=" Images/Cr3.png, Images/Cr1.png, Images/Cr2.png,  Images/Cr4.png" 
+            data-video="Images/Crossing in 6060.mp4">
+        <img src="Images/Crossing in 6060.png" alt="Project 6">
+        <h2>CROSSING IN 6060</h2>
+      </div>
+
+      <div class="card" 
+           data-title="CTRL Z" 
+           data-description='A co-operative 2D platformer game, where you and your partner play as 2 artists, in hopes of saving the world from a complete AI take over. <br>
+           This project was about bringing awareness to a serious problem, and we decided to go with the topic of how AI is affecting the art world. <br>
+            <h2>Roles I did:</h2><br>
+            Lead Programmer,  Ui Artist, Sound, Animator. <br>
+            <h2>Software Used:</h2><br>
+            Unity, C#, Audacity, PhotoShop <br>
+            <a href="https://cait-15.itch.io/crossing-in-6060" target="_blank">PLAY HERE</a>'
+           data-images="Images/ctrlPoster.png, Images/ctrl1.png, Images/ctrl2.png, Images/ctrl3.png"
+            data-video="Images/cTRL Z DEMO.mp4">
+        <img src="Images/Ctrl z icon.png" alt="Project 7">
+        <h2>CTRL Z : Reclaim what's ours</h2>
+      </div>
+
+    </main>
+
+    <!-- BACK PANEL: Art -->
+    <div class="art-grid back-panel">
+      <div class="card" 
+           data-title="WALK CYCLES" 
+           data-description="This is me messing around with blender and rigs"
+           data-images="Images/normal walk.gif, Images/Brave walk.gif, Images/Scared walk.gif">
+        <img src="Images/normal walk.gif" alt="Art 1">
+        <h2>Walk cycles</h2>
+      </div>
+
+      <div class="card" 
+           data-title="My Character Animation" 
+           data-description="I thought it would be really cool to create a chef and a knight combo, had fun making silly animations"
+           data-images="Images/chef attack.gif, Images/chef run.gif, Images/chef pan.gif, Images/chef idle.gif">
+        <img src="Images/chef attack.gif" alt="Art 2">
+        <h2>Character Animation</h2>
+      </div>
+
+      <div class="card" 
+           data-title="Ball animation and renders" 
+           data-description="This was my first time working around with animations in blender. decided balls an easy way of messing around with animating in a 3D space"
+           data-images="Images/HOCKEYBALLRENDER.png, Images/Hockey ball.gif, Images/Rugby ball.gif, Images/RUGBYBALLRENDER.png">
+        <img src="Images/HOCKEYBALLRENDER.png" alt="Art 3">
+        <h2>Ball Animation</h2>
+      </div>
+
+       <div class="card" 
+           data-title="IRL drawings and sketches" 
+           data-description="These are some of my practice sketches I've done when I was starting out with art"
+           data-images="Images/Drawnart1.png, Images/Drawnart2.png, Images/Drawnart3.png, Images/drawnart4.png, Images/drawnart5.png">
+        <img src="Images/drawnart5.png" alt="Art 3">
+        <h2>IRl Drawings</h2>
+      </div>
+       <div class="card" 
+           data-title="Race cars" 
+           data-description="Me messing around with making an f1 car and Taxi in blender"
+           data-images="Images/3dtaxi1.png, Images/3dtaxi2.png, Images/f1car2.png, Images/f1car3.png, Images/f1carone.png">
+        <img src="Images/f1car2.png" alt="Art 3">
+        <h2>Race Cars</h2>
+      </div>
+
+       <div class="card" 
+           data-title="Character concept art" 
+           data-description="This includes concept art for the final verdict. I was incharge of making our mc and decided to base her on a friend of mines.</br>
+           The other Character I did was for a narrative project, and this was a teammates oc"
+           data-images="Images/Firdaveyart1.png, Images/Firdaveyart2.png, Images/firdaveyart3.png, Images/twinkletoes1.png, Images/Twinkletoes2.png ">
+        <img src="Images/Firdaveyart1.png" alt="Art 3">
+        <h2>Concept Art</h2>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Sliding detail panel (overlay) -->
+<div class="overlay" id="overlay">
+  <div id="image-lightbox" class="image-lightbox">
+    <button id="lightbox-close-btn" class="close-btn">X Close</button>
+    <img id="lightbox-image" src="" alt="Full-sized project image" />
+</div>
+  <div class="overlay-content" id="overlay-content">
+    <button class="close-btn" id="close-btn">← Back</button>
+    <h2 id="overlay-title"></h2>
+    <div id="overlay-images" class="overlay-images"></div>
+    <div id="overlay-images-grid" class="overlay-images-grid"></div>
+    <p id="overlay-description"></p>
+    <!-- Video player -->
+    <video id="overlay-video" class="overlay-video" src="" controls preload="metadata"></video>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,479 @@
+/* === ORIGINAL CSS KEPT AS IS === */
+/* Base & Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Arial', sans-serif;
+  background: #0d0d0d;
+  color: #f5f5f5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Binary Animation Sides */
+.binary-left, .binary-right {
+  position: fixed;
+  top: 0;
+  width: 250px;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  font-family: 'Courier New', monospace;
+  font-size: 18px;
+  line-height: 1.5;
+  opacity: 0.7;
+  display: flex;
+  gap: 10px;
+}
+
+.binary-left { 
+  left: 0; 
+  padding-left: 10px; 
+}
+.binary-right { 
+  right: 0; 
+  padding-right: 10px; 
+  justify-content: flex-end; 
+}
+
+.binary-column {
+  position: relative;
+  white-space: pre;
+  flex: 1;
+  max-width: 40px;
+  text-align: center;
+}
+
+.binary-digit {
+  display: block;
+  transition: opacity 0.1s;
+}
+
+@keyframes digitReveal {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* Banner Space */
+.banner-space {
+  width: 100%;
+  max-width: 1800px;
+  height: auto;
+  background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+  border: 2px dashed #0ff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+  overflow: hidden;
+  padding: 0;
+  padding-bottom: 30%;
+  position: relative;
+  
+}
+
+.banner-image {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#scramble {
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+/* Header + Profile */
+.profile { text-align: center; margin-bottom: 2rem; z-index: 10; position: relative; }
+.profile-pic { 
+  width: clamp(100px, 20vw, 140px); 
+  height: clamp(100px, 20vw, 140px); 
+  border-radius: 50%; 
+  object-fit: cover; 
+  border: 2px solid #fff; 
+}
+.intro { 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  gap: 15px; 
+  flex-wrap: wrap;
+}
+.intro h2 { 
+  font-size: clamp(0.9rem, 2.5vw, 1rem); 
+  line-height: 1.4; 
+  max-width: 700px; 
+  text-align: center;
+}
+
+/* Dropdown */
+.about-dropdown { 
+  position: relative; 
+  display: inline-block; 
+  margin-bottom: 1.25rem; 
+  width: 100%; 
+  max-width: 900px; 
+  z-index: 10; 
+}
+.dropdown-btn {
+  background-color: #111; 
+  color: #0ff; 
+  padding: 0.6rem 1.2rem; 
+  font-size: clamp(0.9rem, 2.5vw, 1rem);
+  border: none; 
+  cursor: pointer; 
+  border-radius: 6px; 
+  transition: background 0.25s ease;
+  width: 100%;
+}
+.dropdown-btn:hover { background: linear-gradient(135deg, #0ff, #1e1e1e); }
+.dropdown-content {
+  max-height: 0; 
+  overflow: hidden; 
+  background: #111; 
+  color: #0ff;
+  padding: 0 1rem; 
+  border-radius: 0 0 8px 8px; 
+  box-shadow: 0 0 15px #0ff;
+  transition: max-height 0.45s ease, padding 0.45s ease, opacity 0.35s;
+  opacity: 0;
+  font-size: clamp(0.85rem, 2.2vw, 1rem);
+}
+.dropdown-content.open { max-height: 420px; padding: 1rem; opacity: 1; }
+
+/* Skills tooltips */
+.skills-icons { 
+  display: flex; 
+  gap: 0.8rem; 
+  margin-top: 0.8rem; 
+  align-items: center; 
+  flex-wrap: wrap; 
+  justify-content: center; 
+}
+.skill { position: relative; }
+.skill img { 
+  width: clamp(30px, 8vw, 40px); 
+  cursor: pointer; 
+  transition: transform 0.25s ease, filter 0.25s ease; 
+  display: block; 
+}
+.skill:hover img { transform: translateY(-6px) scale(1.08); filter: drop-shadow(0 0 6px #0ff); }
+.skill::after {
+  content: attr(data-name); position: absolute; bottom: -34px; left: 50%; transform: translateX(-50%);
+  background: #111; color: #0ff; padding: 6px 8px; font-size: 0.78rem; border-radius: 6px; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s, bottom 0.2s; z-index: 100;
+}
+.skill:hover::after { opacity: 1; bottom: -44px; }
+
+/* Contact Me - Moved above View Art button */
+.contact-me { 
+  margin: 1.5rem auto; 
+  background: #111; 
+  color: #0ff; 
+  width: 100%; 
+  max-width: 900px; 
+  padding: 1.25rem; 
+  border: 2px solid #0ff; 
+  border-radius: 8px;
+  text-align: center;
+  z-index: 10;
+  position: relative;
+}
+.contact-me h2 {
+  font-size: clamp(1.2rem, 4vw, 1.5rem);
+  margin-bottom: 0.8rem;
+}
+.contact-links { 
+  margin-top: 0.8rem; 
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.contact-links a { 
+  color: #0ff; 
+  margin: 0.3rem 0.5rem; 
+  text-decoration: none; 
+  font-weight: bold; 
+  transition: color 0.3s;
+  font-size: clamp(0.85rem, 2.5vw, 1rem);
+  white-space: nowrap;
+}
+.contact-links a:hover { color: #00ffff; text-shadow: 0 0 8px #0ff; }
+
+/* View Art button */
+.view-art-container { 
+  text-align: center; 
+  margin: 1.25rem auto; 
+  width: 100%; 
+  max-width: 900px; 
+  z-index: 10; 
+  position: relative; 
+}
+#view-art-btn {
+  background: #111; 
+  color: #0ff; 
+  padding: 0.6rem 1.2rem; 
+  font-size: clamp(0.9rem, 2.5vw, 1rem); 
+  border: none; 
+  cursor: pointer; 
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+#view-art-btn:hover { background: linear-gradient(135deg, #0ff, #1e1e1e); }
+
+/* === NEW PROJECT/OVERLAY STYLES APPENDED === */
+
+/* Flip container & panels */
+.flip-container { width: 100%; max-width: 1200px; perspective: 1200px; margin: 0 auto 2rem; z-index: 10; position: relative; }
+.flip-inner { position: relative; transform-style: preserve-3d; transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.flip-container.flipped .flip-inner { transform: rotateY(180deg); }
+
+/* Panels stacked absolute */
+.front-panel, .back-panel {
+  position: absolute; top: 0; left: 0; width: 100%;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.25rem; padding: 1rem; box-sizing: border-box; backface-visibility: hidden;
+}
+.front-panel, .back-panel { pointer-events: none; }
+.flip-container:not(.flipped) .front-panel { pointer-events: auto; }
+.flip-container.flipped .back-panel { pointer-events: auto; }
+.back-panel { transform: rotateY(180deg); }
+
+/* Card */
+.card {
+  background: #1e1e1e; border-radius: 12px; overflow: hidden; cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.25s;
+  display: flex; flex-direction: column; align-items: stretch;
+  position: relative;
+}
+
+/* Blue glow for project cards */
+.front-panel .card:hover { 
+  transform: translateY(-8px) scale(1.02); 
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.8), 0 12px 28px rgba(0,0,0,0.5);
+}
+
+/* Green glow for art cards */
+.back-panel .card:hover { 
+  transform: translateY(-8px) scale(1.02); 
+  box-shadow: 0 0 30px rgba(0, 255, 0, 0.8), 0 12px 28px rgba(0,0,0,0.5);
+}
+
+.card img { width: 100%; height: 180px; object-fit: cover; display: block; }
+.card h2 { padding: 0.9rem; font-size: 1.1rem; text-align: center; }
+
+/* Overlay - FULL SCREEN WIDTH */
+.overlay {
+  position: fixed; 
+  top: 0; 
+  left: 100%; 
+  width: 100%; 
+  height: 100%;
+  background: rgba(0, 0, 0, 0.95); 
+  display: flex; 
+  justify-content: center; 
+  align-items: center;
+  transition: left 0.5s ease; 
+  z-index: 1100; 
+  overflow-y: auto;
+  padding: 2rem 0;
+}
+.overlay.active { left: 0; }
+
+.overlay-content {
+  background: #1a1a1a; 
+  color: #fff; 
+  padding: 3rem; 
+  border-radius: 20px;
+  width: 100%;
+  max-width: 100%;
+  max-height: 90vh; 
+  overflow-y: auto;
+  transform: translateX(100px); 
+  opacity: 0;
+  transition: transform 0.45s ease, opacity 0.35s ease;
+  margin: 0;
+}
+
+/* Fix for Centering Text Over the Image */
+.banner-space > *:not(.banner-image) {
+    /* Targets the text container (or any direct child that isn't the image) */
+    position: absolute;
+    
+    /* Perfect vertical and horizontal centering */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    
+    z-index: 2; /* Ensures text is above the image */
+    width: 90%;
+}
+
+.overlay-images {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 1.5em 0;
+  align-items: center;
+}
+
+.overlay-images>img:first-of-type{
+  width: 100%;
+  max-width: 800px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  object-fit: cover;
+}
+
+.overlay-images-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  width: 100%;
+  max-width: 800px;
+}
+
+.overlay-images-grid img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  height: auto;
+  
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  object-fit: contain;
+}
+
+/* === IMAGE LIGHTBOX STYLES === */
+
+.image-lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.98); /* Very dark background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1200; /* Higher than the main project overlay (1100) */
+    opacity: 0;
+    pointer-events: none; /* Hidden by default */
+    transition: opacity 0.3s ease;
+}
+
+.image-lightbox.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#lightbox-image {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+    object-fit: contain; /* Ensures the whole image is seen, no clipping */
+}
+
+/* Position the close button in the top right corner of the lightbox */
+#lightbox-close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 1201;
+    /* Reuse existing .close-btn styles */
+}
+
+.overlay-video {
+  width: 100%;
+  max-width: 800px;
+  aspect-ratio: 16/9;
+  margin-top: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+#overlay-title {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #0ff;
+}
+
+#overlay-description {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-top: 1rem;
+}
+
+#overlay-description a {
+  color: #0ff;
+  text-decoration: underline;
+}
+
+.overlay.active .overlay-content { transform: translateX(0); opacity: 1; }
+
+.close-btn { 
+  background: #0ff; 
+  border: none; 
+  color: #000; 
+  font-weight: bold; 
+  cursor: pointer; 
+  margin-bottom: 1rem; 
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: background 0.3s;
+}
+.close-btn:hover { background: #00cccc; }
+
+@media (max-width: 1000px) {
+    /* Shrink the columns to 150px each to give the main content more space */
+    .binary-left, 
+    .binary-right {
+        width: 150px;
+    }
+}
+
+/* On narrow screens (e.g., standard vertical phones) */
+@media (max-width: 768px) {
+    /* Shrink the columns further to minimize intrusion */
+    .binary-left, 
+    .binary-right {
+        width: 80px;
+        font-size: 14px; /* Make text smaller to fit more digits */
+    }
+    
+    .binary-left { 
+        padding-left: 5px; 
+    }
+    .binary-right { 
+        padding-right: 5px; 
+    }
+}
+
+/* On very narrow screens (prevents overlapping the main content or causing horizontal scroll) */
+@media (max-width: 340px) {
+    /* Completely hide the binary animation */
+    .binary-left, 
+    .binary-right {
+        display: none !important;
+    }
+    @media (max-width: 768px) {
+    .banner-space{
+      height: 180px;
+     
+    }
+    }
+  }
+  
